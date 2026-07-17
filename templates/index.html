@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="home">
+
+    <h1>Welcome to Event Registration System</h1>
+
+    <p>
+        Manage participant registrations quickly and efficiently using
+        Django, MySQL, and AWS Cloud.
+    </p>
+
+    <img class="home-image"
+         src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+         alt="Event Registration">
+
+    <div class="button-group">
+
+        <a href="/register/">
+            <button>Register Participant</button>
+        </a>
+
+        <a href="/participants/">
+            <button>View Participants</button>
+        </a>
+
+    </div>
+
+</div>
+
+<div class="features">
+
+    <h2>Project Features</h2>
+
+    <ul>
+        <li>Participant Registration</li>
+        <li>View Registered Participants</li>
+        <li>Update Participant Details</li>
+        <li>Delete Participant Records</li>
+        <li>MySQL Database Integration</li>
+        <li>AWS EC2 Deployment</li>
+        <li>Amazon RDS Integration</li>
+    </ul>
+
+</div>
+
+<h2>Technologies Used</h2>
+
+<table>
+
+<tr>
+    <th>Technology</th>
+    <th>Purpose</th>
+</tr>
+
+<tr>
+    <td>Django</td>
+    <td>Backend Framework</td>
+</tr>
+
+<tr>
+    <td>HTML & CSS</td>
+    <td>Frontend</td>
+</tr>
+
+<tr>
+    <td>MySQL</td>
+    <td>Database</td>
+</tr>
+
+<tr>
+    <td>AWS EC2</td>
+    <td>Hosting</td>
+</tr>
+
+<tr>
+    <td>Amazon RDS</td>
+    <td>Cloud Database</td>
+</tr>
+
+</table>
+
+{% endblock %}

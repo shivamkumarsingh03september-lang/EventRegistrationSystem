@@ -1,0 +1,228 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+
+.container{
+    width:95%;
+    margin:auto;
+    margin-top:30px;
+}
+
+h2{
+    text-align:center;
+    color:#007bff;
+    margin-bottom:20px;
+}
+
+.top-bar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.search-box input{
+    padding:10px;
+    width:250px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+.search-box button{
+    padding:10px 18px;
+    background:#007bff;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.search-box button:hover{
+    background:#0056b3;
+}
+
+.add-btn{
+    text-decoration:none;
+}
+
+.add-btn button{
+    background:#28a745;
+    color:white;
+    padding:10px 20px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.add-btn button:hover{
+    background:#218838;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    box-shadow:0 5px 10px rgba(0,0,0,0.1);
+}
+
+table th{
+    background:#007bff;
+    color:white;
+}
+
+table th,
+table td{
+    border:1px solid #ddd;
+    padding:12px;
+    text-align:center;
+}
+
+table tr:nth-child(even){
+    background:#f8f9fa;
+}
+
+.edit-btn{
+    background:#ffc107;
+    color:black;
+    padding:8px 15px;
+    text-decoration:none;
+    border-radius:5px;
+}
+
+.edit-btn:hover{
+    background:#e0a800;
+}
+
+.delete-btn{
+    background:#dc3545;
+    color:white;
+    padding:8px 15px;
+    text-decoration:none;
+    border-radius:5px;
+}
+
+.delete-btn:hover{
+    background:#b52b3b;
+}
+
+.no-data{
+    text-align:center;
+    color:red;
+    font-weight:bold;
+}
+
+</style>
+
+<div class="container">
+
+<h2>Registered Participants</h2>
+
+<div class="top-bar">
+
+<form method="GET" class="search-box">
+
+<input
+type="text"
+name="search"
+placeholder="Search by Name"
+value="{{ request.GET.search }}">
+
+<button type="submit">
+Search
+</button>
+
+</form>
+
+<a href="{% url 'register' %}" class="add-btn">
+
+<button type="button">
+
++ Register Participant
+
+</button>
+
+</a>
+
+</div>
+
+<table>
+
+<tr>
+
+<th>ID</th>
+
+<th>Name</th>
+
+<th>College</th>
+
+<th>Branch</th>
+
+<th>Email</th>
+
+<th>Phone</th>
+
+<th>Event</th>
+
+<th>Actions</th>
+
+</tr>
+
+{% for participant in participants %}
+
+<tr>
+
+<td>{{ participant.id }}</td>
+
+<td>{{ participant.name }}</td>
+
+<td>{{ participant.college }}</td>
+
+<td>{{ participant.branch }}</td>
+
+<td>{{ participant.email }}</td>
+
+<td>{{ participant.phone }}</td>
+
+<td>{{ participant.event }}</td>
+
+<td>
+
+<a href="{% url 'update' participant.id %}" class="edit-btn">
+
+Edit
+
+</a>
+
+&nbsp;
+
+<a href="{% url 'delete' participant.id %}" class="delete-btn">
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="8" class="no-data">
+
+No Participants Found
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+
+.update-container{
+    width:60%;
+    margin:30px auto;
+    background:#fff;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.update-container h2{
+    text-align:center;
+    color:#007bff;
+    margin-bottom:25px;
+}
+
+.form-group{
+    margin-bottom:18px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:bold;
+    color:#333;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-size:16px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+    border-color:#007bff;
+    outline:none;
+}
+
+.button-group{
+    text-align:center;
+    margin-top:25px;
+}
+
+.btn{
+    padding:12px 25px;
+    border:none;
+    border-radius:6px;
+    font-size:16px;
+    cursor:pointer;
+    text-decoration:none;
+    display:inline-block;
+    margin:5px;
+}
+
+.btn-update{
+    background:#28a745;
+    color:white;
+}
+
+.btn-update:hover{
+    background:#218838;
+}
+
+.btn-cancel{
+    background:#dc3545;
+    color:white;
+}
+
+.btn-cancel:hover{
+    background:#b02a37;
+}
+
+</style>
+
+<div class="update-container">
+
+<h2>Update Participant</h2>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<div class="form-group">
+<label>Full Name</label>
+{{ form.name }}
+</div>
+
+<div class="form-group">
+<label>College</label>
+{{ form.college }}
+</div>
+
+<div class="form-group">
+<label>Branch</label>
+{{ form.branch }}
+</div>
+
+<div class="form-group">
+<label>Email</label>
+{{ form.email }}
+</div>
+
+<div class="form-group">
+<label>Phone Number</label>
+{{ form.phone }}
+</div>
+
+<div class="form-group">
+<label>Event Name</label>
+{{ form.event }}
+</div>
+
+<div class="button-group">
+
+<button type="submit" class="btn btn-update">
+Update Participant
+</button>
+
+<a href="{% url 'participants' %}" class="btn btn-cancel">
+Cancel
+</a>
+
+</div>
+
+</form>
+
+</div>
+
+{% endblock %}

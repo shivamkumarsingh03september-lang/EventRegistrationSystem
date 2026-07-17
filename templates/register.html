@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Registered Participants</h2>
+
+<table>
+
+    <thead>
+
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>College</th>
+            <th>Branch</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Event</th>
+            <th>Actions</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for participant in participants %}
+
+        <tr>
+
+            <td>{{ participant.id }}</td>
+            <td>{{ participant.name }}</td>
+            <td>{{ participant.college }}</td>
+            <td>{{ participant.branch }}</td>
+            <td>{{ participant.email }}</td>
+            <td>{{ participant.phone }}</td>
+            <td>{{ participant.event }}</td>
+
+            <td>
+
+                <a href="{% url 'update' participant.id %}">
+                    <button>Edit</button>
+                </a>
+
+                <a href="{% url 'delete' participant.id %}">
+                    <button>Delete</button>
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% empty %}
+
+        <tr>
+
+            <td colspan="8">
+                No participants registered yet.
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+<br>
+
+<a href="{% url 'register' %}">
+    <button>+ Register New Participant</button>
+</a>
+
+<a href="{% url 'home' %}">
+    <button>Home</button>
+</a>
+
+{% endblock %}
